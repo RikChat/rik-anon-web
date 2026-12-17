@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rik Anon — Ngobrol Tanpa Nama</title>
 <meta name="description" content="Chat anonim dan panggilan anonim. Bertemu orang asing tanpa nama, lanjut berteman hanya lewat ID dan persetujuan.">
+<meta name="theme-color" content="#0b0721">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rik Anon">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--violet:#7c3aed;--violet2:#a855f7;--cyan:#22d3ee;--pink:#f472b6;--bg:#070510;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f5f3ff;--mut:#b8b2d9}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{overflow-x:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
 .aurora{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:
  radial-gradient(38% 32% at 22% 28%,rgba(124,58,237,.55),transparent 70%),
  radial-gradient(34% 30% at 82% 18%,rgba(34,211,238,.34),transparent 70%),
@@ -17,208 +24,353 @@ body{overflow-x:hidden}
  filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(-2%,-1%) rotate(-2deg) scale(1)}to{transform:translate(2%,2%) rotate(2deg) scale(1.08)}}
 .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 68%,#fff,transparent),radial-gradient(1px 1px at 88% 54%,#fff,transparent),radial-gradient(1px 1px at 28% 84%,#fff,transparent),radial-gradient(1px 1px at 62% 36%,#fff,transparent)}
-.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 18px 90px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em;font-size:15px}
-.logoMark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 12px 34px rgba(124,58,237,.55);font-size:21px}
-.idPill{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:999px;padding:8px 8px 8px 16px;font-weight:800;letter-spacing:.06em}
-.idPill small{display:block;color:var(--mut);font-weight:600;letter-spacing:0;font-size:11px}
-.copyBtn{border:0;cursor:pointer;color:#fff;font-weight:800;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,var(--violet),var(--violet2))}
-.hero{text-align:center;padding:54px 8px 30px;animation:rise .8s cubic-bezier(.2,.9,.25,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.kicker{color:var(--cyan);font-weight:900;letter-spacing:.34em;font-size:12px;text-transform:uppercase}
-h1{font-size:clamp(46px,9vw,96px);line-height:.98;margin:16px 0 14px;font-weight:950;letter-spacing:-.03em}
-h1 .grad{background:linear-gradient(92deg,#c4b5fd,var(--cyan) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:clamp(16px,2.4vw,20px);max-width:680px;margin:0 auto;line-height:1.65}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:26px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
-.panel{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:30px;padding:24px;backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.42);animation:rise .8s .08s cubic-bezier(.2,.9,.25,1) both}
-.panel h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
-.sub{color:var(--mut);line-height:1.6;margin:0 0 18px}
-.label{font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:18px 0 9px}
-.chips{display:flex;gap:9px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);padding:11px 17px;border-radius:999px;cursor:pointer;font-weight:800;transition:.2s}
-.chip.on{background:linear-gradient(135deg,var(--violet),var(--violet2));border-color:transparent;box-shadow:0 10px 26px rgba(124,58,237,.5)}
-.bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
-@media(max-width:520px){.bigBtns{grid-template-columns:1fr}}
-.bigBtn{border:0;cursor:pointer;color:#fff;text-align:left;border-radius:24px;padding:20px;font:inherit;transition:transform .18s,box-shadow .18s}
-.bigBtn:hover{transform:translateY(-3px)}
-.bigBtn b{display:block;font-size:20px;margin:9px 0 5px}
-.bigBtn span{opacity:.88;line-height:1.5;font-size:14px}
-.btnChat{background:linear-gradient(140deg,#6d28d9,#a855f7 60%,#ec4899);box-shadow:0 20px 44px rgba(168,85,247,.4)}
-.btnCall{background:linear-gradient(140deg,#0e7490,#06b6d4 55%,#7c3aed);box-shadow:0 20px 44px rgba(6,182,212,.32)}
+/* ===== Bingkai aplikasi mobile ===== */
+.phone{position:relative;z-index:1;margin:0 auto;width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,10,40,.82),rgba(7,5,20,.92));backdrop-filter:blur(22px);overflow:hidden}
+@media(min-width:560px){
+ body{display:grid;place-items:center}
+ .phone{height:min(100dvh - 36px,932px);border-radius:44px;border:1px solid rgba(255,255,255,.16);box-shadow:0 50px 130px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.03),0 0 90px rgba(124,58,237,.35)}
+}
+.appbar{flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
+.logoMark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 12px 30px rgba(124,58,237,.55);font-size:20px;flex:0 0 auto}
+.appbar .titles{flex:1;min-width:0}
+.appbar .brand{font-weight:950;letter-spacing:.16em;font-size:13px}
+.appbar .tabTitle{color:var(--mut);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idPill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 13px;font-weight:800;letter-spacing:.04em;font-size:13px}
+.copyBtn{border:0;cursor:pointer;color:#fff;font-weight:800;border-radius:999px;padding:8px 13px;background:linear-gradient(135deg,var(--violet),var(--violet2));font:inherit;font-size:13px}
+.screens{position:relative;flex:1;min-height:0}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 18px 118px;display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block;animation:rise .4s cubic-bezier(.2,.9,.25,1) both}
+.screen.flush{padding:6px 14px 20px;display:none;flex-direction:column;overflow:hidden}
+.screen.flush.on{display:flex}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1.big{font-size:37px;line-height:1.04;margin:14px 0 10px;font-weight:950;letter-spacing:-.025em}
+h1.big .grad{background:linear-gradient(92deg,#c4b5fd,var(--cyan) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);line-height:1.62;margin:0 0 18px;font-size:15px}
+.kicker{color:var(--cyan);font-weight:900;letter-spacing:.3em;font-size:11px;text-transform:uppercase;margin-top:10px}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 24px 54px rgba(0,0,0,.38);margin-bottom:14px}
+.panel h2{margin:0 0 5px;font-size:20px}
+.sub{color:var(--mut);line-height:1.58;margin:0 0 14px;font-size:14px}
+.label{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:16px 0 9px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:800;transition:.2s;font:inherit;font-size:14px}
+.chip.on{background:linear-gradient(135deg,var(--violet),var(--violet2));border-color:transparent;box-shadow:0 10px 24px rgba(124,58,237,.5)}
+.idCard{display:flex;align-items:center;gap:14px}
+.idCard .avatar{width:56px;height:56px;border-radius:19px;font-size:24px}
+.idCard .meta{flex:1;min-width:0}
+.idCard .meta small{color:var(--mut);display:block;font-size:12px}
+.idCard .meta b{font-size:19px;letter-spacing:.05em}
+.bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigBtn{border:0;cursor:pointer;color:#fff;text-align:left;border-radius:24px;padding:18px;font:inherit;transition:transform .18s}
+.bigBtn:active{transform:scale(.97)}
+.bigBtn b{display:block;font-size:18px;margin:10px 0 4px}
+.bigBtn span{opacity:.9;line-height:1.45;font-size:13px}
+.btnChat{background:linear-gradient(140deg,#6d28d9,#a855f7 60%,#ec4899);box-shadow:0 18px 40px rgba(168,85,247,.38)}
+.btnCall{background:linear-gradient(140deg,#0e7490,#06b6d4 55%,#7c3aed);box-shadow:0 18px 40px rgba(6,182,212,.3)}
 .ico{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}
 .ico svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.steps{display:grid;gap:12px}
-.step{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:15px}
-.num{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:950;background:linear-gradient(135deg,var(--violet),var(--cyan))}
-.step b{display:block;margin-bottom:3px}.step span{color:var(--mut);line-height:1.55;font-size:14px}
-.warn{margin-top:16px;border:1px solid rgba(244,114,182,.35);background:rgba(244,114,182,.09);border-radius:18px;padding:14px 16px;color:#fbcfe8;line-height:1.6;font-size:14px}
-input[type=text]{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.32);color:var(--txt);border-radius:16px;padding:15px 16px;font:inherit;outline:none}
+.statRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px;text-align:center;cursor:pointer;color:var(--txt);font:inherit}
+.stat b{display:block;font-size:27px;font-weight:950}
+.stat span{color:var(--mut);font-size:12.5px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:19px;padding:14px}
+.num{flex:0 0 auto;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:950;background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.step b{display:block;margin-bottom:2px;font-size:14.5px}.step span{color:var(--mut);line-height:1.5;font-size:13.5px}
+.warn{border:1px solid rgba(244,114,182,.35);background:rgba(244,114,182,.09);border-radius:18px;padding:14px 16px;color:#fbcfe8;line-height:1.6;font-size:13.5px;margin-bottom:14px}
+input[type=text]{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.32);color:var(--txt);border-radius:16px;padding:14px 15px;font:inherit;outline:none;min-width:0}
 input[type=text]:focus{border-color:var(--violet2)}
 .row{display:flex;gap:10px}.row input{flex:1}
 .btn{border:0;cursor:pointer;color:#fff;font-weight:900;border-radius:16px;padding:14px 20px;background:linear-gradient(135deg,var(--violet),var(--violet2));font:inherit}
+.btn:active{transform:scale(.98)}
 .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .btn.danger{background:linear-gradient(135deg,#be123c,#f43f5e)}
-.btn:disabled{opacity:.5;cursor:wait}
-.friend{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
-.avatar{width:48px;height:48px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;font-weight:950;font-size:19px;background:linear-gradient(135deg,var(--violet),var(--cyan))}
-.friend .meta{flex:1;min-width:0}.friend b{display:block}.friend small{color:var(--mut)}
-.mini{border:0;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet2));font:inherit}
+.btn.block{width:100%}
+.friend{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.friend:last-child{border-bottom:0}
+.avatar{width:48px;height:48px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;font-weight:950;font-size:19px;background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.friend .meta{flex:1;min-width:0}.friend b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.friend small{color:var(--mut)}
+.mini{border:0;cursor:pointer;border-radius:12px;padding:10px 13px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet2));font:inherit;font-size:13.5px;flex:0 0 auto}
 .mini.ghost{background:rgba(255,255,255,.09)}
-.mini.danger{background:rgba(244,63,94,.85)}
-.empty{color:var(--mut);text-align:center;padding:22px 8px;line-height:1.65}
-.screen{display:none}.screen.on{display:block;animation:rise .45s cubic-bezier(.2,.9,.25,1) both}
-.chatBox{max-width:820px;margin:26px auto 0}
-.chatHead{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:26px 26px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom:0;backdrop-filter:blur(16px)}
-.chatHead .meta{flex:1}.chatHead small{color:var(--cyan);font-weight:700}
-.msgs{height:min(56vh,540px);overflow-y:auto;padding:20px 16px;background:rgba(5,3,14,.55);border:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:78%;padding:12px 16px;border-radius:22px;line-height:1.55;word-break:break-word;animation:rise .3s both}
+.empty{color:var(--mut);text-align:center;padding:22px 8px;line-height:1.65;font-size:14px}
+.badgeReq{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;background:#f43f5e;color:#fff;font-size:12px;font-weight:950;padding:0 6px;margin-left:6px;vertical-align:2px}
+/* ===== Bottom navigation floating pill ===== */
+.bottomNav{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:7px;border-radius:999px;background:rgba(18,12,44,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 40px rgba(124,58,237,.25);transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.bottomNav.hide{transform:translateY(120px);opacity:0;pointer-events:none}
+.navBtn{flex:1;border:0;background:transparent;color:#9d96c7;cursor:pointer;font:inherit;font-size:10.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:999px;position:relative;transition:.25s}
+.navBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navBtn.on{color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet2) 60%,#ec4899);box-shadow:0 12px 28px rgba(168,85,247,.5)}
+.navBadge{position:absolute;top:3px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:999px;background:#f43f5e;color:#fff;font-size:10.5px;font-weight:950;display:grid;place-items:center;padding:0 5px;border:2px solid #171033}
+/* ===== Room chat / panggilan ===== */
+.chatHead{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:24px 24px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom:0}
+.chatHead .meta{flex:1;min-width:0}.chatHead small{color:var(--cyan);font-weight:700}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:18px 14px;background:rgba(5,3,14,.55);border:1px solid var(--line);display:flex;flex-direction:column;gap:9px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.bubble{max-width:80%;padding:11px 15px;border-radius:21px;line-height:1.52;word-break:break-word;animation:rise .3s both;font-size:15px}
 .bubble.me{align-self:flex-end;background:linear-gradient(140deg,var(--violet),var(--violet2));border-bottom-right-radius:7px}
 .bubble.them{align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.09);border-bottom-left-radius:7px}
 .bubble img{max-width:100%;border-radius:14px;display:block}
-.sys{align-self:center;color:var(--mut);font-size:13px;background:rgba(255,255,255,.06);padding:8px 14px;border-radius:999px;text-align:center}
-.typing{color:var(--mut);font-size:13px;min-height:20px;padding:6px 4px}
-.composer{display:flex;gap:9px;padding:13px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-top:0;border-radius:0 0 26px 26px;backdrop-filter:blur(16px)}
+.sys{align-self:center;color:var(--mut);font-size:12.5px;background:rgba(255,255,255,.06);padding:8px 14px;border-radius:999px;text-align:center}
+.typing{flex:0 0 auto;color:var(--mut);font-size:13px;min-height:19px;padding:5px 6px 0}
+.composer{flex:0 0 auto;display:flex;gap:9px;padding:11px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-top:0;border-radius:0 0 24px 24px}
 .composer input{flex:1;border-radius:999px}
-.iconBtn{width:50px;height:50px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
+.iconBtn{width:48px;height:48px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
 .iconBtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sendBtn{background:linear-gradient(135deg,var(--violet),var(--pink));border:0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.actions .btn{flex:1;min-width:120px}
-.searching{text-align:center;padding:70px 20px}
-.orb{width:150px;height:150px;margin:0 auto 28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d5ff,var(--violet2) 42%,#312e81 78%);box-shadow:0 0 90px rgba(168,85,247,.75);animation:pulse 1.8s ease-in-out infinite}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;flex:0 0 auto}
+.actions .btn{flex:1;min-width:104px;padding:13px 10px;font-size:14px}
+.searching{text-align:center;padding:56px 20px}
+.orb{width:142px;height:142px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d5ff,var(--violet2) 42%,#312e81 78%);box-shadow:0 0 90px rgba(168,85,247,.75);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-.callOrb{width:170px;height:170px;border-radius:50%;margin:10px auto 22px;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 35% 30%,#cffafe,#06b6d4 45%,#4c1d95 85%);box-shadow:0 0 100px rgba(34,211,238,.55);animation:pulse 2.2s ease-in-out infinite}
-.callBtns{display:flex;justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}
-.round{width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;font:inherit;font-weight:900}
-.round svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.callWrap{text-align:center;padding:34px 20px}
+.callOrb{width:164px;height:164px;border-radius:50%;margin:8px auto 20px;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle at 35% 30%,#cffafe,#06b6d4 45%,#4c1d95 85%);box-shadow:0 0 100px rgba(34,211,238,.55);animation:pulse 2.2s ease-in-out infinite}
+.callBtns{display:flex;justify-content:center;gap:15px;margin-top:24px;flex-wrap:wrap}
+.round{width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;font:inherit;font-weight:900}
+.round svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .round.green{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 16px 38px rgba(52,211,153,.45)}
 .round.red{background:linear-gradient(135deg,#be123c,#f43f5e);box-shadow:0 16px 38px rgba(244,63,94,.45)}
 .round.gray{background:rgba(255,255,255,.13);border:1px solid var(--line)}
 .round.on{background:linear-gradient(135deg,var(--violet),var(--cyan))}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;background:rgba(20,14,42,.94);border:1px solid var(--line);color:var(--txt);padding:15px 20px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:.35s;max-width:min(92vw,520px);text-align:center;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,90px);z-index:80;background:rgba(20,14,42,.96);border:1px solid var(--line);color:var(--txt);padding:14px 19px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:.35s;width:max-content;max-width:min(92vw,430px);text-align:center;line-height:1.55;font-size:14.5px}
 .toast.show{transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(3,2,10,.72);backdrop-filter:blur(8px);padding:18px}
-.modal.on{display:grid}
-.modalCard{max-width:440px;width:100%;background:linear-gradient(160deg,#241445,#0d0a24);border:1px solid var(--line);border-radius:30px;padding:28px;text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:rise .4s both}
-.modalCard h3{font-size:25px;margin:8px 0}.modalCard p{color:var(--mut);line-height:1.65}
-footer{text-align:center;color:var(--mut);margin-top:44px;line-height:1.7;font-size:14px}
-.badgeReq{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;background:#f43f5e;color:#fff;font-size:12px;font-weight:950;padding:0 6px;margin-left:7px;vertical-align:2px}
+/* Bottom sheet persetujuan ala aplikasi */
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(3,2,10,.68);backdrop-filter:blur(8px)}
+.modal.on{display:flex}
+.modalCard{width:100%;max-width:430px;background:linear-gradient(170deg,#2a1850,#0d0a24);border:1px solid var(--line);border-bottom:0;border-radius:32px 32px 0 0;padding:14px 26px calc(26px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -30px 90px rgba(0,0,0,.6);animation:sheetUp .42s cubic-bezier(.2,.9,.25,1) both}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+.sheetGrip{width:46px;height:5px;border-radius:999px;background:rgba(255,255,255,.28);margin:0 auto 16px}
+.modalCard h3{font-size:23px;margin:6px 0}.modalCard p{color:var(--mut);line-height:1.65}
+.menuRow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--txt);font:inherit;padding:15px 2px;cursor:pointer}
+.menuRow:last-child{border-bottom:0}
+.menuRow .ico{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.08)}
+.menuRow .ico svg{width:20px;height:20px}
+.menuRow .meta{flex:1}.menuRow small{color:var(--mut);display:block;margin-top:1px;line-height:1.45}
+.footNote{text-align:center;color:var(--mut);line-height:1.7;font-size:12.5px;padding:6px 10px 2px}
 </style>
 </head>
 <body>
 <div class="aurora"></div><div class="stars"></div>
-<div class="wrap">
-<header>
-  <div class="logo"><div class="logoMark">◐</div>RIK&nbsp;ANON</div>
-  <div class="idPill"><div><small>ID anonim kamu</small><span id="myId">memuat…</span></div><button class="copyBtn" id="copyId">Salin</button></div>
+<div class="phone">
+<header class="appbar">
+  <div class="logoMark">◐</div>
+  <div class="titles"><div class="brand">RIK ANON</div><div class="tabTitle" id="tabTitle">Beranda · Ngobrol tanpa nama</div></div>
+  <div class="idPill"><span class="myIdTxt">memuat…</span><button class="copyBtn copyIdBtn">Salin</button></div>
 </header>
+<main class="screens">
 
-<section id="home" class="screen on">
-  <div class="hero">
-    <div class="kicker">Tanpa nama · Tanpa nomor · Tanpa drama</div>
-    <h1>Ngobrol dengan<br><span class="grad">orang asing,</span><br>tetap jadi misteri.</h1>
-    <p>Bertemu orang baru lewat chat dan panggilan anonim. Kalau cocok, lanjut berteman hanya lewat ID — dan hanya kalau pemilik ID menyetujui.</p>
+<!-- ===== TAB BERANDA ===== -->
+<section id="tab-home" class="screen on">
+  <div class="kicker">Tanpa nama · Tanpa nomor</div>
+  <h1 class="big">Ngobrol dengan <span class="grad">orang asing,</span> tetap jadi misteri.</h1>
+  <p class="lead">Bertemu orang baru lewat chat dan panggilan anonim. Kalau cocok, lanjut berteman hanya lewat ID — dan hanya kalau pemilik ID menyetujui.</p>
+  <div class="panel idCard">
+    <div class="avatar">◐</div>
+    <div class="meta"><small>ID anonim kamu · tampil sebagai <span class="aliasName">Orang Asing</span></small><b class="myIdTxt">memuat…</b></div>
+    <button class="mini copyIdBtn">Salin ID</button>
   </div>
-  <div class="grid">
-    <div class="panel">
-      <h2>Mulai bertemu</h2>
-      <p class="sub">Kamu tampil sebagai <b id="aliasName">Orang Asing</b>. Lawan tidak melihat nama, foto, nomor, atau lokasimu.</p>
-      <div class="label">Aku adalah</div>
-      <div class="chips" id="genderChips">
-        <button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button><button class="chip on" data-v="rahasia">Rahasia</button>
-      </div>
-      <div class="label">Ingin bertemu</div>
-      <div class="chips" id="wantChips">
-        <button class="chip on" data-v="semua">Siapa saja</button><button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button>
-      </div>
-      <div class="bigBtns">
-        <button class="bigBtn btnChat" id="startChat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><b>Chat Anonim</b><span>Dipertemukan acak, kirim teks dan foto.</span></button>
-        <button class="bigBtn btnCall" id="startCall"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><b>Panggilan Anonim</b><span>Ngobrol suara tanpa saling tahu identitas.</span></button>
-      </div>
-      <div class="warn">Jangan bagikan nama asli, nomor HP, alamat, kata sandi, atau kode OTP ke siapa pun. ID anonim bukan nomor telepon.</div>
+  <div class="panel">
+    <h2>Mulai bertemu</h2>
+    <p class="sub">Lawan tidak melihat nama, foto, nomor, atau lokasimu.</p>
+    <div class="label">Aku adalah</div>
+    <div class="chips genderChips">
+      <button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button><button class="chip" data-v="rahasia">Rahasia</button>
     </div>
-    <div>
-      <div class="panel">
-        <h2>Cara lanjut berteman</h2>
-        <p class="sub">Room chat permanen tidak terbuka begitu saja. Ada gerbang persetujuan.</p>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><div><b>Ketemu anonim dulu</b><span>Chat atau panggilan acak sebagai Orang Asing.</span></div></div>
-          <div class="step"><div class="num">2</div><div><b>Lawan wajib meminta ID</b><span>Di dalam sesi ada tombol Minta ID. Tanpa itu, identitas tetap tertutup.</span></div></div>
-          <div class="step"><div class="num">3</div><div><b>Pemilik ID menyetujui</b><span>Kalau ditolak, selesai. Kalau disetujui, kalian resmi berteman.</span></div></div>
-          <div class="step"><div class="num">4</div><div><b>Room teman terbuka</b><span>Bisa chat lagi lain waktu dari daftar teman di bawah.</span></div></div>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:18px">
-        <h2>Teman <span id="reqBadge"></span></h2>
-        <p class="sub">Tambah teman manual dengan ID-nya. Permintaan tetap harus disetujui penerima.</p>
-        <div class="row"><input type="text" id="addIdInput" placeholder="Contoh: RIK-A1B2C3" autocomplete="off"><button class="btn" id="addFriendBtn">Minta</button></div>
-        <div id="requests"></div>
-        <div id="friends"></div>
-      </div>
+    <div class="label">Ingin bertemu</div>
+    <div class="chips wantChips">
+      <button class="chip" data-v="semua">Siapa saja</button><button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button>
     </div>
+    <div class="bigBtns" style="margin-top:20px">
+      <button class="bigBtn btnChat startChatBtn"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><b>Chat Anonim</b><span>Dipertemukan acak, teks dan foto.</span></button>
+      <button class="bigBtn btnCall startCallBtn"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><b>Panggilan Anonim</b><span>Ngobrol suara tanpa identitas.</span></button>
+    </div>
+  </div>
+  <div class="statRow" style="margin-bottom:14px">
+    <button class="stat" onclick="goTab('friends')"><b id="friendCount">0</b><span>Teman</span></button>
+    <button class="stat" onclick="goTab('friends')"><b id="reqCount">0</b><span>Permintaan masuk</span></button>
+  </div>
+  <div class="panel">
+    <h2>Cara lanjut berteman</h2>
+    <p class="sub">Room chat permanen tidak terbuka begitu saja. Ada gerbang persetujuan.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Ketemu anonim dulu</b><span>Chat atau panggilan acak sebagai Orang Asing.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Lawan wajib meminta ID</b><span>Di dalam sesi ada tombol Minta ID. Tanpa itu, identitas tetap tertutup.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Pemilik ID menyetujui</b><span>Kalau ditolak, selesai. Kalau disetujui, kalian resmi berteman.</span></div></div>
+      <div class="step"><div class="num">4</div><div><b>Room teman terbuka</b><span>Bisa chat lagi lain waktu dari tab Teman.</span></div></div>
+    </div>
+  </div>
+  <div class="warn">Jangan bagikan nama asli, nomor HP, alamat, kata sandi, atau kode OTP ke siapa pun. ID anonim bukan nomor telepon.</div>
+  <div class="footNote">Rik Anon · Dibuat di Temanggung oleh Thoriq Ichsani<br>Anonim itu hakmu. Persetujuan itu gerbangnya.</div>
+</section>
+
+<!-- ===== TAB CHAT ===== -->
+<section id="tab-chat" class="screen">
+  <div class="kicker">Chat anonim</div>
+  <h1 class="big">Satu orang asing, <span class="grad">satu percakapan.</span></h1>
+  <p class="lead">Kamu dipertemukan acak sebagai Orang Asing. Kirim teks dan foto, lihat indikator mengetik, dan akhiri kapan saja.</p>
+  <div class="panel">
+    <h2>Siap bertemu?</h2>
+    <p class="sub">Identitas dan preferensi mengikuti pilihan di Beranda atau Profil. Matching butuh orang lain yang sedang mencari di saat yang sama.</p>
+    <button class="btn block startChatBtn" style="padding:17px;font-size:16px">Cari Teman Chat Anonim</button>
+    <div class="actions">
+      <button class="btn ghost" onclick="goTab('home')">Atur Preferensi</button>
+      <button class="btn ghost" onclick="goTab('friends')">Room Teman</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Di dalam sesi</h2>
+    <div class="steps">
+      <div class="step"><div class="num">◐</div><div><b>Minta ID</b><span>Hanya jalan lanjut berteman, dan wajib disetujui lawan.</span></div></div>
+      <div class="step"><div class="num">↷</div><div><b>Lewati</b><span>Langsung cari orang asing lain.</span></div></div>
+      <div class="step"><div class="num">⛔</div><div><b>Blokir &amp; Laporkan</b><span>Laporan berulang menangguhkan pelaku 24 jam.</span></div></div>
+    </div>
+  </div>
+  <div class="warn">Tetap misteri: jangan kirim nama asli, nomor HP, alamat, atau kode OTP di chat anonim.</div>
+</section>
+
+<!-- ===== TAB PANGGILAN ===== -->
+<section id="tab-call" class="screen">
+  <div class="kicker">Panggilan anonim</div>
+  <h1 class="big">Suara saja, <span class="grad">tanpa nama.</span></h1>
+  <p class="lead">Ngobrol suara dengan orang asing. Lawan tidak melihat nama, foto, nomor, atau lokasimu.</p>
+  <div class="panel" style="text-align:center">
+    <div class="callOrb" style="width:132px;height:132px;font-size:50px">◐</div>
+    <h2>Panggilan Anonim</h2>
+    <p class="sub">Browser akan meminta izin mikrofon. Di dalam panggilan ada bisukan, speaker, Minta ID, Blokir, dan Laporkan.</p>
+    <button class="btn block startCallBtn" style="padding:17px;font-size:16px;background:linear-gradient(135deg,#0e7490,#06b6d4 55%,#7c3aed)">Cari Pasangan Panggilan</button>
+  </div>
+  <div class="warn">Panggilan memakai koneksi langsung antarperangkat. Di jaringan yang sangat ketat panggilan bisa gagal tersambung; pesan gagalnya akan ditampilkan jelas.</div>
+</section>
+
+<!-- ===== TAB TEMAN ===== -->
+<section id="tab-friends" class="screen">
+  <div class="kicker">Teman lewat ID</div>
+  <h1 class="big">Room yang <span class="grad">disetujui.</span></h1>
+  <p class="lead">Teman hanya lahir dari persetujuan pemilik ID. Tambah manual pun tetap harus disetujui penerima.</p>
+  <div class="panel">
+    <h2>Tambah teman pakai ID</h2>
+    <p class="sub">Masukkan ID temanmu, lalu tunggu persetujuannya.</p>
+    <div class="row"><input type="text" id="addIdInput" placeholder="Contoh: RIK-A1B2C3" autocomplete="off"><button class="btn" id="addFriendBtn">Minta</button></div>
+  </div>
+  <div class="panel">
+    <h2>Permintaan masuk <span id="reqBadge"></span></h2>
+    <div id="requests"></div>
+  </div>
+  <div class="panel">
+    <h2>Daftar teman</h2>
+    <div id="friends"></div>
   </div>
 </section>
 
+<!-- ===== TAB PROFIL ===== -->
+<section id="tab-profile" class="screen">
+  <div class="kicker">Profil anonim</div>
+  <h1 class="big">Kamu adalah <span class="grad aliasName">Orang Asing</span>.</h1>
+  <div class="panel" style="text-align:center">
+    <div class="avatar" style="width:84px;height:84px;border-radius:28px;font-size:36px;margin:4px auto 12px">◐</div>
+    <div style="color:var(--mut);font-size:12.5px">ID anonim kamu</div>
+    <div class="myIdTxt" style="font-size:27px;font-weight:950;letter-spacing:.06em;margin:3px 0 14px">memuat…</div>
+    <div class="row">
+      <button class="btn copyIdBtn" style="flex:1">Salin ID</button>
+      <button class="btn ghost" id="shareIdBtn" style="flex:1">Bagikan ID</button>
+    </div>
+    <p class="sub" style="margin:14px 0 0">Bagikan ID hanya ke orang yang kamu percaya. Orang lain tetap harus kamu setujui sebelum jadi teman.</p>
+  </div>
+  <div class="panel">
+    <h2>Preferensi pertemuan</h2>
+    <div class="label">Aku adalah</div>
+    <div class="chips genderChips">
+      <button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button><button class="chip" data-v="rahasia">Rahasia</button>
+    </div>
+    <div class="label">Ingin bertemu</div>
+    <div class="chips wantChips">
+      <button class="chip" data-v="semua">Siapa saja</button><button class="chip" data-v="pria">Pria</button><button class="chip" data-v="wanita">Wanita</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Keamanan &amp; privasi</h2>
+    <button class="menuRow" onclick="toast('Lawan anonim tidak melihat nama, foto, nomor, atau lokasimu. ID hanya terlihat setelah kamu menyetujui permintaan.')">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg></span>
+      <span class="meta"><b>Identitas tertutup</b><small>Nama, foto, nomor, dan lokasi tidak ditampilkan ke lawan.</small></span>
+    </button>
+    <button class="menuRow" onclick="toast('Jangan bagikan nama asli, nomor HP, alamat, kata sandi, atau kode OTP ke siapa pun.')">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      <span class="meta"><b>Jaga data pribadi</b><small>ID anonim bukan nomor telepon dan bukan kata sandi.</small></span>
+    </button>
+    <button class="menuRow" onclick="toast('Di sesi anonim dan room teman tersedia Blokir dan Laporkan. Laporan berulang menangguhkan pelaku 24 jam.')">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/></svg></span>
+      <span class="meta"><b>Blokir &amp; laporan</b><small>Kamu selalu bisa mengakhiri, memblokir, dan melaporkan.</small></span>
+    </button>
+    <button class="menuRow" id="installHint">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+      <span class="meta"><b>Pasang seperti aplikasi</b><small>Menu browser → Tambahkan ke Layar Utama.</small></span>
+    </button>
+  </div>
+  <div class="panel">
+    <h2>ID baru</h2>
+    <p class="sub">Reset membuat ID anonim baru. Daftar teman dan room lama tidak ikut ke ID baru.</p>
+    <button class="btn danger block" id="resetIdBtn">Reset ID Anonim</button>
+  </div>
+  <div class="footNote">ID tersimpan di browser perangkat ini.<br>Ganti browser atau hapus data browser berarti ID baru.</div>
+</section>
+
+<!-- ===== LAYAR MENCARI ===== -->
 <section id="searching" class="screen">
-  <div class="panel searching" style="max-width:640px;margin:40px auto 0">
+  <div class="panel searching" style="margin-top:26px">
     <div class="orb"></div>
     <h2 id="searchTitle">Mencari orang asing…</h2>
-    <p class="sub" id="searchSub">Tetap di halaman ini. Begitu ada yang cocok, langsung terhubung.</p>
+    <p class="sub" id="searchSub">Tetap di layar ini. Begitu ada yang cocok, langsung terhubung.</p>
     <button class="btn ghost" id="cancelSearch">Batalkan</button>
   </div>
 </section>
 
-<section id="chat" class="screen">
-  <div class="chatBox">
-    <div class="chatHead">
-      <div class="avatar">?</div>
-      <div class="meta"><b>Orang Asing</b><br><small id="chatStatus">Terhubung anonim</small></div>
-      <button class="mini" id="askIdBtn">Minta ID</button>
-    </div>
-    <div class="msgs" id="msgs"></div>
-    <div class="typing" id="typing"></div>
-    <div class="composer">
-      <button class="iconBtn" id="photoBtn" title="Kirim foto"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
-      <input type="file" id="photoInput" accept="image/*" hidden>
-      <input type="text" id="msgInput" placeholder="Tulis pesan anonim…" autocomplete="off">
-      <button class="iconBtn sendBtn" id="sendBtn" title="Kirim"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
-    </div>
-    <div class="actions">
-      <button class="btn ghost" id="skipBtn">Lewati · Cari Lain</button>
-      <button class="btn ghost" id="blockBtn">Blokir</button>
-      <button class="btn danger" id="reportBtn">Laporkan</button>
-      <button class="btn ghost" id="endChatBtn">Akhiri</button>
-    </div>
+<!-- ===== ROOM CHAT ANONIM ===== -->
+<section id="chat" class="screen flush">
+  <div class="chatHead">
+    <div class="avatar">?</div>
+    <div class="meta"><b>Orang Asing</b><br><small id="chatStatus">Terhubung anonim</small></div>
+    <button class="mini" id="askIdBtn">Minta ID</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="typing" id="typing"></div>
+  <div class="composer">
+    <button class="iconBtn" id="photoBtn" title="Kirim foto"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+    <input type="text" id="msgInput" placeholder="Tulis pesan anonim…" autocomplete="off">
+    <button class="iconBtn sendBtn" id="sendBtn" title="Kirim"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="skipBtn">Lewati · Cari Lain</button>
+    <button class="btn ghost" id="blockBtn">Blokir</button>
+    <button class="btn danger" id="reportBtn">Laporkan</button>
+    <button class="btn ghost" id="endChatBtn">Akhiri</button>
   </div>
 </section>
 
-<section id="room" class="screen">
-  <div class="chatBox">
-    <div class="chatHead">
-      <div class="avatar" id="roomAvatar">R</div>
-      <div class="meta"><b id="roomTitle">Teman</b><br><small id="roomSub">Room teman</small></div>
-      <button class="mini ghost" id="backHome">Kembali</button>
-    </div>
-    <div class="msgs" id="roomMsgs"></div>
-    <div class="composer">
-      <button class="iconBtn" id="roomPhotoBtn" title="Kirim foto"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
-      <input type="file" id="roomPhotoInput" accept="image/*" hidden>
-      <input type="text" id="roomInput" placeholder="Tulis pesan ke teman…" autocomplete="off">
-      <button class="iconBtn sendBtn" id="roomSendBtn" title="Kirim"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
-    </div>
-    <div class="actions">
-      <button class="btn ghost" id="removeFriendBtn">Hapus Teman</button>
-      <button class="btn danger" id="blockFriendBtn">Blokir Teman</button>
-    </div>
+<!-- ===== ROOM TEMAN ===== -->
+<section id="room" class="screen flush">
+  <div class="chatHead">
+    <div class="avatar" id="roomAvatar">R</div>
+    <div class="meta"><b id="roomTitle">Teman</b><br><small id="roomSub">Room teman</small></div>
+    <button class="mini ghost" id="backHome">Kembali</button>
+  </div>
+  <div class="msgs" id="roomMsgs"></div>
+  <div class="composer" style="margin-top:10px;border-radius:24px;border-top:1px solid var(--line)">
+    <button class="iconBtn" id="roomPhotoBtn" title="Kirim foto"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
+    <input type="file" id="roomPhotoInput" accept="image/*" hidden>
+    <input type="text" id="roomInput" placeholder="Tulis pesan ke teman…" autocomplete="off">
+    <button class="iconBtn sendBtn" id="roomSendBtn" title="Kirim"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="removeFriendBtn">Hapus Teman</button>
+    <button class="btn danger" id="blockFriendBtn">Blokir Teman</button>
   </div>
 </section>
 
+<!-- ===== PANGGILAN AKTIF ===== -->
 <section id="call" class="screen">
-  <div class="panel" style="max-width:640px;margin:36px auto 0;text-align:center">
+  <div class="panel callWrap" style="margin-top:18px">
     <div class="callOrb">◐</div>
-    <h2 style="font-size:32px">Orang Asing</h2>
+    <h2 style="font-size:31px">Orang Asing</h2>
     <p class="sub" id="callStatus">Menyiapkan panggilan anonim…</p>
     <p class="sub" id="callTimer" style="font-size:22px;font-weight:900;color:var(--cyan)"></p>
     <audio id="remoteAudio" autoplay></audio>
@@ -228,19 +380,27 @@ footer{text-align:center;color:var(--mut);margin-top:44px;line-height:1.7;font-s
       <button class="round red" id="hangupBtn" title="Akhiri"><svg viewBox="0 0 24 24"><path d="M10.7 13.3a16 16 0 0 1-3.6-3.6l1.25-1.3a2 2 0 0 0 .45-2.1 12.6 12.6 0 0 1-.7-2.8A2 2 0 0 0 6.1 2h-3a2 2 0 0 0-2 2.2A19.8 19.8 0 0 0 4.2 12.8a19.5 19.5 0 0 0 6 6 19.8 19.8 0 0 0 8.6 3.1 2 2 0 0 0 2.2-2v-3a2 2 0 0 0-1.7-2c-.96-.13-1.9-.36-2.8-.7a2 2 0 0 0-2.1.45z" transform="rotate(135 12 12)"/></svg></button>
       <button class="round gray" id="speakerBtn" title="Speaker"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a9.4 9.4 0 0 1 0 14"/></svg></button>
     </div>
-    <div class="actions" style="max-width:460px;margin:24px auto 0">
+    <div class="actions" style="margin-top:24px">
       <button class="btn" id="callAskIdBtn">Minta ID</button>
       <button class="btn ghost" id="callBlockBtn">Blokir</button>
       <button class="btn danger" id="callReportBtn">Laporkan</button>
     </div>
   </div>
 </section>
+</main>
 
-<footer>Rik Anon · Dibuat di Temanggung oleh Thoriq Ichsani<br>Anonim itu hakmu. Persetujuan itu gerbangnya.</footer>
+<nav class="bottomNav" id="bottomNav" aria-label="Navigasi utama">
+  <button class="navBtn on" data-tab="home"><svg viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Beranda</button>
+  <button class="navBtn" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chat</button>
+  <button class="navBtn" data-tab="call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Panggilan</button>
+  <button class="navBtn" data-tab="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg>Teman<span class="navBadge" id="navBadge" style="display:none">0</span></button>
+  <button class="navBtn" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-3.8 4-6 7.5-6s6.5 2.2 7.5 6"/></svg>Profil</button>
+</nav>
 </div>
 
 <div class="modal" id="modal"><div class="modalCard">
-  <div class="callOrb" style="width:92px;height:92px;font-size:38px">◐</div>
+  <div class="sheetGrip"></div>
+  <div class="callOrb" style="width:88px;height:88px;font-size:36px">◐</div>
   <h3 id="modalTitle">Permintaan ID</h3><p id="modalText"></p>
   <div class="actions"><button class="btn" id="modalYes">Setujui</button><button class="btn ghost" id="modalNo">Tolak</button></div>
 </div></div>
@@ -254,50 +414,89 @@ let gender=localStorage.getItem('rikAnonGender')||'rahasia';
 let want=localStorage.getItem('rikAnonWant')||'semua';
 let sid=null, mode=null, role=null, sigFrom=0, seenMsgs=0, roomFriend=null, seenRoom=0;
 let pc=null, localStream=null, callStarted=0, callTick=null, modalReq=null, pollTimer=null, roomTimer=null;
-let friendsCache=[], requestsCache=[];
+let friendsCache=[], requestsCache=[], currentTab='home';
 
 function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),4200); }
-function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
+const TAB_TITLES={home:'Beranda · Ngobrol tanpa nama',chat:'Chat · Bertemu orang asing',call:'Panggilan · Suara tanpa nama',friends:'Teman · Room yang disetujui',profile:'Profil · ID anonim kamu'};
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+  const inSession=['searching','chat','room','call'].includes(id);
+  $('bottomNav').classList.toggle('hide',inSession);
+}
+function goTab(tab){
+  currentTab=tab;
+  document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('tabTitle').textContent=TAB_TITLES[tab]||'Rik Anon';
+  show('tab-'+tab);
+}
+window.goTab=goTab;
+document.querySelectorAll('.navBtn').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+
 async function api(op,extra={}){
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,id:me&&me.id,token:me&&me.token,...extra})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(d.error||'Server sedang bermasalah, coba lagi.');
   return d;
 }
+function paintMe(alias){
+  document.querySelectorAll('.myIdTxt').forEach(e=>e.textContent=me?me.id:'memuat…');
+  if(alias) document.querySelectorAll('.aliasName').forEach(e=>e.textContent=alias);
+}
 async function ensureMe(){
   if(me&&me.id&&me.token){
-    try{ const d=await api('me',{gender,want}); $('aliasName').textContent=d.me.alias; renderFriends(d.friends,d.requests); }
+    try{ const d=await api('me',{gender,want}); paintMe(d.me.alias); renderFriends(d.friends,d.requests); }
     catch(e){ me=null; localStorage.removeItem('rikAnonMe'); }
   }
   if(!me){
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'register',gender,want})});
     me=await r.json(); localStorage.setItem('rikAnonMe',JSON.stringify(me));
-    $('aliasName').textContent=me.alias;
+    paintMe(me.alias); renderFriends([],[]);
   }
-  $('myId').textContent=me.id;
+  paintMe(me.alias);
 }
-function chips(elId,val,cb){
-  $(elId).querySelectorAll('.chip').forEach(c=>{ c.classList.toggle('on',c.dataset.v===val);
-    c.onclick=()=>{ $(elId).querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }; });
+function refreshChips(){
+  document.querySelectorAll('.genderChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===gender));
+  document.querySelectorAll('.wantChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===want));
 }
-chips('genderChips',gender,v=>{gender=v;localStorage.setItem('rikAnonGender',v);api('me',{gender,want}).catch(()=>{})});
-chips('wantChips',want,v=>{want=v;localStorage.setItem('rikAnonWant',v);api('me',{gender,want}).catch(()=>{})});
-$('copyId').onclick=async()=>{ try{await navigator.clipboard.writeText(me.id);toast('ID tersalin: '+me.id)}catch{toast('ID kamu: '+me.id)} };
+document.querySelectorAll('.genderChips .chip').forEach(c=>c.onclick=()=>{gender=c.dataset.v;localStorage.setItem('rikAnonGender',gender);refreshChips();api('me',{gender,want}).catch(()=>{})});
+document.querySelectorAll('.wantChips .chip').forEach(c=>c.onclick=()=>{want=c.dataset.v;localStorage.setItem('rikAnonWant',want);refreshChips();api('me',{gender,want}).catch(()=>{})});
+refreshChips();
+async function copyId(){ try{await navigator.clipboard.writeText(me.id);toast('ID tersalin: '+me.id)}catch(e){toast('ID kamu: '+me.id)} }
+document.querySelectorAll('.copyIdBtn').forEach(b=>b.onclick=copyId);
+$('shareIdBtn').onclick=async()=>{
+  const text='ID anonimku di Rik Anon: '+me.id+' — tambahkan aku, nanti aku setujui dulu sebelum kita berteman.';
+  if(navigator.share){ try{await navigator.share({title:'Rik Anon',text,url:location.href})}catch(e){} }
+  else copyId();
+};
+$('installHint').onclick=()=>toast('Buka menu browser, lalu pilih Tambahkan ke Layar Utama. Rik Anon akan terasa seperti aplikasi.');
+$('resetIdBtn').onclick=async()=>{
+  if(!confirm('Reset ID anonim? ID baru dibuat, daftar teman dan room lama tidak ikut.'))return;
+  if(sid) await api('leave',{sid}).catch(()=>{});
+  sid=null; stopCallMedia(); me=null; localStorage.removeItem('rikAnonMe');
+  try{ await ensureMe(); toast('ID anonim baru: '+me.id); goTab('profile'); }
+  catch(e){ toast('Gagal membuat ID baru, coba lagi.'); }
+};
 
 function renderFriends(friends,requests){
   friendsCache=friends||friendsCache; requestsCache=requests||requestsCache;
+  $('friendCount').textContent=friendsCache.length;
+  $('reqCount').textContent=requestsCache.length;
   $('reqBadge').innerHTML=requestsCache.length?'<span class="badgeReq">'+requestsCache.length+'</span>':'';
-  $('requests').innerHTML=requestsCache.map(r=>
+  const nb=$('navBadge');
+  nb.style.display=requestsCache.length?'grid':'none'; nb.textContent=requestsCache.length;
+  $('requests').innerHTML=requestsCache.length?requestsCache.map(r=>
     '<div class="friend"><div class="avatar">?</div><div class="meta"><b>'+(r.type==='manual'?'Permintaan dari '+r.from:'Orang Asing meminta ID kamu')+'</b><small>'+(r.type==='manual'?'Setujui untuk membuka room teman':'Setujui hanya kalau kamu nyaman')+'</small></div>'+
-    '<button class="mini" onclick="respondReq(\''+r.reqId+'\',true)">Setujui</button><button class="mini ghost" onclick="respondReq(\''+r.reqId+'\',false)">Tolak</button></div>').join('');
+    '<button class="mini" onclick="respondReq(\''+r.reqId+'\',true)">Setujui</button><button class="mini ghost" onclick="respondReq(\''+r.reqId+'\',false)">Tolak</button></div>').join('')
+    :'<div class="empty">Tidak ada permintaan masuk.</div>';
   $('friends').innerHTML=friendsCache.length?friendsCache.map(f=>
     '<div class="friend"><div class="avatar">'+f.alias.charAt(0)+'</div><div class="meta"><b>'+f.alias+'</b><small>'+f.id+'</small></div>'+
     '<button class="mini" onclick="openRoom(\''+f.id+'\',\''+f.alias.replace(/'/g,'')+'\')">Buka Room</button></div>').join('')
     :'<div class="empty">Belum ada teman.<br>Ketemu orang asing dulu, lalu saling setujui lewat ID.</div>';
 }
 window.respondReq=async(reqId,accept)=>{
-  try{ const d=await api('respondRequest',{reqId,accept});
-    toast(accept?'Kalian sekarang berteman. Room chat terbuka.':'Permintaan ditolak.');
+  try{ await api('respondRequest',{reqId,accept});
+    toast(accept?'Kalian sekarang berteman. Room chat terbuka di tab Teman.':'Permintaan ditolak.');
     const m=await api('me',{}); renderFriends(m.friends,m.requests);
   }catch(e){toast(e.message)}
 };
@@ -315,15 +514,15 @@ async function startFind(m){
     await api('me',{gender,want});
     const d=await api('find',{mode:m});
     if(d.state==='matched') enterSession(d);
-  }catch(e){ toast(e.message); show('home'); }
+  }catch(e){ toast(e.message); goTab(m==='call'?'call':'chat'); }
 }
-$('startChat').onclick=()=>startFind('chat');
-$('startCall').onclick=async()=>{
+document.querySelectorAll('.startChatBtn').forEach(b=>b.onclick=()=>startFind('chat'));
+document.querySelectorAll('.startCallBtn').forEach(b=>b.onclick=async()=>{
   try{ localStream=await navigator.mediaDevices.getUserMedia({audio:true}); }
   catch(e){ return toast('Izin mikrofon dibutuhkan untuk panggilan anonim.'); }
   startFind('call');
-};
-$('cancelSearch').onclick=async()=>{ await api('cancelFind',{}).catch(()=>{}); stopCallMedia(); show('home'); };
+});
+$('cancelSearch').onclick=async()=>{ await api('cancelFind',{}).catch(()=>{}); stopCallMedia(); goTab(mode==='call'?'call':'chat'); };
 
 function sysMsg(t){ const d=document.createElement('div'); d.className='sys'; d.textContent=t; $('msgs').appendChild(d); $('msgs').scrollTop=1e9; }
 function addBubble(box,m){
@@ -338,14 +537,15 @@ function enterSession(d){
   else{ show('call'); setupCall(); }
 }
 async function leaveSession(next){
+  const m=mode;
   if(sid) await api('leave',{sid}).catch(()=>{});
   sid=null; stopCallMedia();
-  if(next) startFind(mode); else show('home');
+  if(next) startFind(m); else goTab(m==='call'?'call':'chat');
 }
 $('endChatBtn').onclick=()=>leaveSession(false);
 $('skipBtn').onclick=()=>leaveSession(true);
 async function moderate(op){
-  try{ await api(op,{sid}); toast(op==='block'?'Orang asing diblokir.':'Laporan terkirim. Terima kasih sudah menjaga ruang ini.'); sid=null; stopCallMedia(); show('home'); }
+  try{ await api(op,{sid}); toast(op==='block'?'Orang asing diblokir.':'Laporan terkirim. Terima kasih sudah menjaga ruang ini.'); sid=null; stopCallMedia(); goTab('home'); }
   catch(e){toast(e.message)}
 }
 $('blockBtn').onclick=()=>moderate('block');
@@ -353,7 +553,7 @@ $('reportBtn').onclick=()=>moderate('report');
 $('callBlockBtn').onclick=()=>moderate('block');
 $('callReportBtn').onclick=()=>moderate('report');
 async function askId(){
-  try{ const d=await api('askId',{sid}); toast(d.already?'Kalian sudah berteman, room sudah terbuka.':'Permintaan ID terkirim. Menunggu persetujuan lawan.'); }
+  try{ const d=await api('askId',{sid}); toast(d.already?'Kalian sudah berteman, room sudah terbuka di tab Teman.':'Permintaan ID terkirim. Menunggu persetujuan lawan.'); }
   catch(e){toast(e.message)}
 }
 $('askIdBtn').onclick=askId; $('callAskIdBtn').onclick=askId;
@@ -389,9 +589,9 @@ async function refreshRoom(){
   if(!roomFriend||!$('room').classList.contains('on'))return;
   try{ const d=await api('room',{friendId:roomFriend});
     d.messages.slice(seenRoom).forEach(m=>addBubble($('roomMsgs'),m)); seenRoom=d.messages.length;
-  }catch(e){ toast(e.message); clearInterval(roomTimer); show('home'); }
+  }catch(e){ toast(e.message); clearInterval(roomTimer); goTab('friends'); }
 }
-$('backHome').onclick=()=>{clearInterval(roomTimer);roomFriend=null;show('home')};
+$('backHome').onclick=()=>{clearInterval(roomTimer);roomFriend=null;goTab('friends')};
 async function roomSend(){
   const text=$('roomInput').value.trim(); if(!text)return; $('roomInput').value='';
   try{ await api('roomSend',{friendId:roomFriend,text}); refreshRoom(); }catch(e){toast(e.message)}
@@ -469,7 +669,6 @@ async function poll(){
   try{
     const d=await api('poll',{sigFrom});
     renderFriends(d.friends,d.requests);
-    // permintaan ID dari sesi anonim -> modal persetujuan
     const idReq=(d.requests||[]).find(r=>r.type==='idshare');
     if(idReq&&modalReq!==idReq.reqId){ modalReq=idReq.reqId;
       $('modalTitle').textContent='Orang Asing meminta ID kamu';
@@ -482,9 +681,9 @@ async function poll(){
         $('typing').textContent=d.typing?'Orang Asing sedang mengetik…':''; }
       if(d.mode==='call'){
         if(d.signals&&d.signals.length){ await handleSignals(d.signals); sigFrom=d.sigTotal; }
-        if(d.callState==='rejected'){ toast('Panggilan ditolak lawan.'); sid=null; stopCallMedia(); show('home'); }
+        if(d.callState==='rejected'){ toast('Panggilan ditolak lawan.'); sid=null; stopCallMedia(); goTab('call'); }
       }
-      if(d.state==='ended'){ toast('Orang asing mengakhiri sesi.'); sid=null; stopCallMedia(); show('home'); }
+      if(d.state==='ended'){ toast('Orang asing mengakhiri sesi.'); sid=null; stopCallMedia(); goTab(mode==='call'?'call':'chat'); }
     }
   }catch(e){}
 }
@@ -492,6 +691,7 @@ $('modalYes').onclick=async()=>{ $('modal').classList.remove('on'); if(modalReq)
 $('modalNo').onclick=async()=>{ $('modal').classList.remove('on'); if(modalReq) await respondReq(modalReq,false); modalReq=null; };
 
 (async()=>{ try{ await ensureMe(); }catch(e){ toast('Gagal terhubung ke server, muat ulang halaman.'); }
+  goTab('home');
   pollTimer=setInterval(poll,1400); poll(); })();
 </script>
 </body>
